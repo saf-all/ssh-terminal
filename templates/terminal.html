@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSH Terminal | Connected</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css">
+</head>
+<body>
+    <div class="header">
+        <h1>
+            🖥️ SSH Terminal
+            <span class="badge">Secure</span>
+        </h1>
+        <div class="user-info">
+            <span>Welcome, Admin</span>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <div class="terminal-container">
+        <!-- SSH Connection Panel -->
+        <div class="connection-panel" id="connectionPanel">
+            <h2>🔑 Connect to Server</h2>
+            <div class="form-group">
+                <label for="sshUsername">SSH Username</label>
+                <input type="text" id="sshUsername" value="saf" placeholder="Username">
+            </div>
+            <div class="form-group">
+                <label for="sshPassword">SSH Password</label>
+                <input type="password" id="sshPassword" placeholder="Password">
+            </div>
+            <button class="btn" id="connectBtn" onclick="connectSSH()">Connect</button>
+            <div class="status-message" id="statusMessage"></div>
+        </div>
+
+        <!-- Terminal -->
+        <div class="terminal-wrapper" id="terminalWrapper" style="display: none;">
+            <div class="terminal-header">
+                <div class="terminal-dots">
+                    <div class="terminal-dot red"></div>
+                    <div class="terminal-dot yellow"></div>
+                    <div class="terminal-dot green"></div>
+                </div>
+                <div class="terminal-title" id="terminalTitle">ssh</div>
+            </div>
+            <div id="terminal"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Terminal Session • SSH over WebSocket</p>
+    </footer>
+
+    <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.min.js"></script>
+    <script src="{{ url_for('static', filename='js/terminal.js') }}"></script>
+</body>
+</html>
